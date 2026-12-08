@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TaldoFit</title>
-<meta name="theme-color" content="#fffdf9">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TaldoFit">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
-  html,body{margin:0;height:100%;background:#fffdf9;color:#5B4524;font:16px/1.5 system-ui,sans-serif}
-  #app{position:fixed;top:env(safe-area-inset-top);left:env(safe-area-inset-left);right:env(safe-area-inset-right);bottom:env(safe-area-inset-bottom);width:calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));height:calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:0;display:block;background:#fffdf9}
+  html,body{margin:0;height:100%;overflow:hidden;background:#fff;color:#5B4524;font:16px/1.5 system-ui,sans-serif}
+  #app{position:fixed;top:0;left:0;width:100%;height:100%;height:100dvh;border:0;display:block;background:#fff}
+  #sa{position:fixed;top:0;left:0;width:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none}
   #capa{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fffdf9;transition:opacity .3s}
   #capa img{width:150px;height:auto}
   #capa .barra{width:120px;height:4px;border-radius:4px;background:#f6e3bf;overflow:hidden}
@@ -26,6 +27,7 @@
 </style>
 </head>
 <body>
+<div id="sa"></div>
 <iframe id="app" title="TaldoFit" allow="camera; microphone; geolocation; clipboard-write; web-share; fullscreen"></iframe>
 <div id="capa" role="status" aria-live="polite">
   <img src="icon-512.png" alt="TaldoFit">
@@ -41,7 +43,9 @@
   document.getElementById('abrir').href = APP_URL;
   function abrir() {
     if (!navigator.onLine) { document.getElementById('aviso').style.display = 'block'; capa.querySelector('.barra').style.display = 'none'; return; }
-    f.src = APP_URL;
+    var sa = getComputedStyle(document.getElementById('sa'));
+    var top = parseInt(sa.paddingTop) || 0, bot = parseInt(sa.paddingBottom) || 0;
+    f.src = APP_URL + '?app=1&sat=' + top + '&sab=' + bot;
   }
   f.addEventListener('load', function () { if (f.src) setTimeout(function () { capa.classList.add('fora'); }, 400); });
   setTimeout(function () { if (!capa.classList.contains('fora')) document.getElementById('aviso').style.display = 'block'; }, 20000);
