@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TaldoFit · Conferência de estoque</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fdf4e2;color:#5B4524;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:20px;box-sizing:border-box}img{width:120px;height:120px;border-radius:26px;display:block;margin:0 auto 14px}a{color:#5B4524;font-weight:700}</style>
+</head>
+<body>
+<div id="m"><img src="icon-192.png" alt="TaldoFit"><p>Abrindo a conferência…</p></div>
+<script>
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbw_0QArWqyP0Al_0mWe4ytNi8Gk-_HdE91w4OOxfsbrBMpmF6QZ23TvV04byxtMDG1mfw/exec';
+  var t = (location.hash || '').replace('#', '').replace(/[^A-Za-z0-9]/g, '');
+  if (t) {
+    var u = APP_URL + '?cf=' + t;
+    location.replace(u);
+    setTimeout(function () { document.getElementById('m').innerHTML += '<p><a href="' + u + '">Toque aqui se não abrir sozinho</a></p>'; }, 2500);
+  } else document.getElementById('m').innerHTML = '<p>Link incompleto. Peça um novo link à TaldoFit pelo WhatsApp (65) 99630-0831.</p>';
+</script>
+</body>
+</html>
